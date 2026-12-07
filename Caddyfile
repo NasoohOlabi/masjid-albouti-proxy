@@ -13,19 +13,23 @@
 	}
 
 	@wartaqi path /wartaqi /wartaqi/*
-	route @wartaqi {
-		uri strip_prefix /wartaqi
-		@wartaqi_empty path ""
-		rewrite @wartaqi_empty /
-		redir https://{$WARTAQI_DOMAIN:wartaqi.masjid-albouti.net}{uri} 302
+	handle @wartaqi {
+		route {
+			uri strip_prefix /wartaqi
+			@wartaqi_empty path ""
+			rewrite @wartaqi_empty /
+			redir https://{$WARTAQI_DOMAIN:wartaqi.masjid-albouti.net}{uri} 302
+		}
 	}
 
 	@ashbal path /ashbal /ashbal/*
-	route @ashbal {
-		uri strip_prefix /ashbal
-		@ashbal_empty path ""
-		rewrite @ashbal_empty /
-		redir https://{$ASHBAL_DOMAIN:ashbal.masjid-albouti.net}{uri} 302
+	handle @ashbal {
+		route {
+			uri strip_prefix /ashbal
+			@ashbal_empty path ""
+			rewrite @ashbal_empty /
+			redir https://{$ASHBAL_DOMAIN:ashbal.masjid-albouti.net}{uri} 302
+		}
 	}
 
 	handle / {
