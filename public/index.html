@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>مسجد البوطي — Masjid Al-Bouti</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #f8fafc;
+        color: #0f172a;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #0f172a;
+          color: #f8fafc;
+        }
+        .card {
+          background: #1e293b;
+          border-color: #334155;
+        }
+        a.link {
+          background: #0f172a;
+          border-color: #334155;
+          color: #f8fafc;
+        }
+        a.link:hover {
+          border-color: #38bdf8;
+        }
+      }
+      .card {
+        width: min(92vw, 420px);
+        padding: 2rem;
+        border-radius: 16px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+        text-align: center;
+      }
+      h1 {
+        margin: 0 0 0.35rem;
+        font-size: 1.5rem;
+      }
+      p {
+        margin: 0 0 1.5rem;
+        opacity: 0.7;
+        font-size: 0.95rem;
+      }
+      .links {
+        display: grid;
+        gap: 0.75rem;
+      }
+      a.link {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.9rem 1.1rem;
+        border-radius: 12px;
+        border: 1px solid #cbd5e1;
+        text-decoration: none;
+        color: inherit;
+        font-weight: 600;
+        transition: border-color 0.15s ease, transform 0.15s ease;
+      }
+      a.link:hover {
+        border-color: #0284c7;
+        transform: translateY(-1px);
+      }
+      .sub {
+        font-weight: 400;
+        font-size: 0.85rem;
+        opacity: 0.7;
+        direction: ltr;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>مسجد البوطي</h1>
+      <p>Masjid Al-Bouti</p>
+      <nav class="links">
+        <a class="link" href="/wartaqi">
+          <span>وارتقِ</span>
+          <span class="sub">/wartaqi</span>
+        </a>
+        <a class="link" href="/ashbal">
+          <span>أشبال</span>
+          <span class="sub">/ashbal</span>
+        </a>
+      </nav>
+    </main>
+  </body>
+</html>

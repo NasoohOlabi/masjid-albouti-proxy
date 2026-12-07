@@ -1,0 +1,39 @@
+{
+	# Railway terminates HTTPS at its edge and forwards HTTP to $PORT.
+	auto_https off
+	admin off
+}
+
+:{$PORT:8080} {
+	encode gzip zstd
+
+	@health path /health
+	handle @health {
+		respond "ok" 200
+	}
+
+	@wartaqi path /wartaqi /wartaqi/*
+	route @wartaqi {
+		uri strip_prefix /wartaqi
+		@wartaqi_empty path ""
+		rewrite @wartaqi_empty /
+		redir https://{$WARTAQI_DOMAIN:wartaqi.masjid-albouti.net}{uri} 302
+	}
+
+	@ashbal path /ashbal /ashbal/*
+	route @ashbal {
+		uri strip_prefix /ashbal
+		@ashbal_empty path ""
+		rewrite @ashbal_empty /
+		redir https://{$ASHBAL_DOMAIN:ashbal.masjid-albouti.net}{uri} 302
+	}
+
+	handle / {
+		root * /srv
+		file_server
+	}
+
+	handle {
+		respond "Not found" 404
+	}
+}
